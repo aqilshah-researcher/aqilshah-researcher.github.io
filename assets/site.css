@@ -808,3 +808,7 @@ a.vcourse:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 @media (min-width:1101px) and (max-width:1320px){.mtop{padding:10px 8px;font-size:15px}.mlist .mcta{margin-left:4px}}
 @media (min-width:1101px) and (max-width:1200px){.bname small{display:none}}
 @media (min-width:1101px) and (max-width:1150px){.mtop{padding:10px 6px;font-size:14.5px}}
+
+.tl-tools{margin:8px 0 10px;font-size:15px;color:var(--ink-2)}
+.tl-tools b{color:var(--teal)}
+.consult .cwork{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--ink-2)}
