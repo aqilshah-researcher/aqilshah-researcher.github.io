@@ -2,14 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Job Intelligence</title>
+  <!-- Home Screen web app (iPhone Safari "Add to Home Screen" and Android) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Job Portal">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1f7a70">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; }
-    iframe { border: 0; width: 100%; height: 100%; display: block; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f7f4ee; }
+    body { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #264653; }
+    iframe { border: 0; width: 100%; flex: 1 1 auto; min-height: 0; display: block; }
+    /* Small bar with an "Open directly" link. Hidden on desktop so the desktop view stays the same. */
+    #bar { display: none; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top));
+      background: #1f7a70; color: #fff; font-size: 15px; font-weight: 600; }
+    #bar a { color: #fff; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.7);
+      border-radius: 8px; padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+    /* Launch card for iPhone and iPad, where Safari blocks the private portal inside a frame. */
+    #launch { display: none; flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 32px 20px calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; text-align: center; }
+    #launch img { width: 88px; height: 88px; border-radius: 20px; }
+    #launch h1 { font-size: 24px; margin: 16px 0 8px; }
+    #launch p { font-size: 16px; line-height: 1.5; color: #687a80; max-width: 420px; margin: 8px auto; }
+    #launch .go { display: block; max-width: 360px; margin: 24px auto 12px; padding: 16px; border-radius: 12px;
+      background: #1f7a70; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+    #launch .help { font-size: 14px; text-align: left; background: #fff; border: 1px solid #dde2df;
+      border-radius: 12px; padding: 12px 16px; max-width: 420px; margin: 20px auto 0; }
+    #launch .help li { margin: 6px 0; }
+    @media (max-width: 900px) { #bar { display: flex; } }
+    .ios #bar { display: flex; }
+    .ios iframe { display: none; }
+    .ios #launch { display: block; }
   </style>
+  <script>
+    // iPhone/iPad Safari (including iPadOS, which reports as a Mac with touch) or the Home Screen app.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (ios || window.navigator.standalone === true || /[?&]mobile=1/.test(location.search)) {
+        document.documentElement.className += ' ios';
+      }
+    })();
+  </script>
 </head>
 <body>
+  <div id="bar">
+    <span>Job Portal</span>
+    <a id="direct" href="https://script.google.com/macros/s/AKfycbxtuJ6VpSIS9u4WAlAlbdWfotJu9MiJh-79D1BkP8J0Cde-x5SIfGN1BnUtc9dxjcbV4w/exec">Open directly</a>
+  </div>
   <iframe src="https://script.google.com/macros/s/AKfycbxtuJ6VpSIS9u4WAlAlbdWfotJu9MiJh-79D1BkP8J0Cde-x5SIfGN1BnUtc9dxjcbV4w/exec" title="Job Intelligence" allow="clipboard-write"></iframe>
+  <main id="launch">
+    <img src="icons/apple-touch-icon.png" alt="">
+    <h1>Job Portal</h1>
+    <p>Your private Job Intelligence Portal. It opens full screen with the same jobs, filters and applications as on your computer.</p>
+    <a class="go" href="https://script.google.com/macros/s/AKfycbxtuJ6VpSIS9u4WAlAlbdWfotJu9MiJh-79D1BkP8J0Cde-x5SIfGN1BnUtc9dxjcbV4w/exec">Open Job Portal</a>
+    <div class="help">
+      <strong>If you see "Sorry, unable to open the file":</strong>
+      <ul>
+        <li>Sign in with the Google account that owns the portal when Google asks.</li>
+        <li>If you are signed in to more than one Google account, sign out of the others in this app or in Safari, then try again.</li>
+      </ul>
+    </div>
+  </main>
 </body>
 </html>
